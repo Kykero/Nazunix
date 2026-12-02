@@ -1,18 +1,14 @@
-# Images open from Nautilus and xdg-open in gThumb: the arrow keys walk
-# through the folder's pictures, and it crops, rotates and flips in place.
-# gThumb's viewer moves between files with Page_Up/Page_Down and scrolls
-# with the arrows; shortcuts.xml, read after the extensions register their
-# shortcuts, swaps that so Left/Right walk the folder. Only the listed
-# actions change. The file is read-only, so the shortcuts page of gThumb's
-# preferences cannot save over it.
-# LightCraft (craftapps.nix) comes second for the types its desktop entry
-# claims, and takes the raw camera files gThumb's entry does not.
+# Images open from Nautilus and xdg-open in swayimg, a light Wayland-native
+# viewer that covers the common formats (GIF, SVG, AVIF, HEIC and JXL
+# included). LightCraft (craftapps.nix) comes second for the types its
+# desktop entry claims, raw camera files included, and takes the raw files
+# swayimg cannot read.
 { ... }:
 {
   den.aspects.desktop-images.provides.to-users.homeManager =
     { lib, pkgs, ... }:
     let
-      gthumb = [
+      swayimg = [
         "image/png"
         "image/jpeg"
         "image/gif"
@@ -20,9 +16,10 @@
         "image/bmp"
         "image/tiff"
         "image/svg+xml"
+        "image/avif"
+        "image/heif"
         "image/jxl"
         "image/x-tga"
-        "image/x-ico"
       ];
       lightcraft = [
         "image/png"
@@ -41,22 +38,12 @@
       ];
       handlers =
         type:
-        lib.optional (lib.elem type gthumb) "org.gnome.gthumb.desktop"
+        lib.optional (lib.elem type swayimg) "swayimg.desktop"
         ++ lib.optional (lib.elem type lightcraft) "ai.storyteller.lightcraft.desktop";
     in
     {
-      home.packages = [ pkgs.gthumb ];
+      home.packages = [ pkgs.swayimg ];
 
-      xdg.configFile."gthumb/shortcuts.xml".text = ''
-        <?xml version="1.0" encoding="UTF-8"?>
-        <shortcuts>
-          <shortcut action="show-previous-image" accelerator="Left"/>
-          <shortcut action="show-next-image" accelerator="Right"/>
-          <shortcut action="scroll-step-left" accelerator=""/>
-          <shortcut action="scroll-step-right" accelerator=""/>
-        </shortcuts>
-      '';
-
-      xdg.mimeApps.defaultApplications = lib.genAttrs (lib.unique (gthumb ++ lightcraft)) handlers;
+      xdg.mimeApps.defaultApplications = lib.genAttrs (lib.unique (swayimg ++ lightcraft)) handlers;
     };
 }

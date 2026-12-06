@@ -20,6 +20,7 @@ during bootstrap. Most packages come from the `llm-agents` flake input
 | `claude-mcp-context7.nix` | `home-claude-mcp-context7` | context7 MCP server (library docs), from nixpkgs |
 | `claude-mcp-serena.nix` | `home-claude-mcp-serena` | serena MCP server (LSP symbol lookup and edits), run through `uvx` at a pinned tag |
 | `rea.nix` | `home-rea` | rea (reverse engineering): the `rea` command, its MCP server and skill for Claude Code and OmO, with Ghidra and its JDK as the native engine |
+| `reui.nix`, `reui-sync.py` | `home-reui` | ReUI: its skill for Claude Code and OmO, refreshed from upstream on every switch, and its MCP server for Claude Code, OmO and Codex |
 | `rtk.nix` | `home-rtk` | rtk PreToolUse hook that compacts Bash output; `RTK.md` imported by the global `CLAUDE.md` |
 | `graphify.nix` | `home-graphify` | graphify and its `/graphify` skill for Claude Code and OmO |
 | `clauth.nix` | `home-clauth` | multi-account manager for Claude Code and Codex, plus its herdr plugin |
@@ -44,8 +45,8 @@ during bootstrap. Most packages come from the `llm-agents` flake input
   (`rtk.nix`), herdr's session hook (`herdr-integrations.nix`) and
   herdr-projects' progress hooks (`herdr-projects.nix`, which runs after the
   other three). The MCP servers set one key each under `mcpServers` in
-  `~/.claude.json`, which is what `claude mcp add -s user` would do; rea
-  sets its own in OmO's `~/.omo/agent/mcp.json` too.
+  `~/.claude.json`, which is what `claude mcp add -s user` would do; rea and
+  ReUI set theirs in OmO's `~/.omo/agent/mcp.json` too.
   `~/.claude/CLAUDE.md` is linked, built from the lines `rtk.nix` and
   `graphify.nix` contribute.
 - **herdr as the hub.** Any aspect can add to `herdr.settings` (becomes
@@ -94,10 +95,11 @@ during bootstrap. Most packages come from the `llm-agents` flake input
 ## Nix-owned vs by hand
 
 Nix provides every binary, herdr's config and plugin links, the agent hooks,
-the plugins and MCP entries, the SuperClaude, graphify, autoproject and rea skill
-files, and herdr-projects' default profiles. Do not run the setup steps that
+the plugins and MCP entries, the SuperClaude, graphify, autoproject, rea and ReUI
+skill files, and herdr-projects' default profiles. Do not run the setup steps that
 would duplicate it (`herdr-projects configure`, `clauth herdr install`,
-`rtk init -g`, `graphify install`, `rea setup`): their edits would not survive a switch.
+`rtk init -g`, `graphify install`, `rea setup`, the ReUI installer): their edits
+would not survive a switch.
 
 Done once per machine, by hand, and never in the repo:
 
@@ -106,7 +108,9 @@ Done once per machine, by hand, and never in the repo:
 - `clauth login <name> --codex` to adopt the Codex login, so clauth shows its
   5h/7d usage and tags codex panes.
 - In `omo`: `/login anthropic-subscription` (not `/login anthropic`, billed
-  per token), `/login chatgpt-subscription`, `/model`.
+  per token), `/login chatgpt-subscription`, `/model`, `/mcp auth reui`.
+- ReUI in Claude Code: `env.REUI_LICENSE_KEY` in `~/.claude/settings.json`,
+  then a switch; without a key, sign in from `/mcp`.
 - Signing in to the desktop apps.
 - Collie: tailnet HTTPS, `.env` in `herdr plugin config-dir herdr.collie`,
   its `start` action, `collie pair`.

@@ -209,7 +209,7 @@ show_temperature = true
 
 [widget.workspaces]
 active_pill_size = 2.6
-empty_color = "outline"
+empty_color = "outline_variant"
 focused_color = "primary"
 hide_when_empty = false
 inactive_pill_size = 1.0

@@ -6,7 +6,8 @@
 # per token), ChatGPT through `/login chatgpt-subscription`. Tokens land in
 # ~/.omo/agent/auth.json.
 #
-# No config is managed. omo runs without ~/.omo/omo.jsonc, its startup
+# No config is managed here (rea.nix adds its MCP server to
+# ~/.omo/agent/mcp.json). omo runs without ~/.omo/omo.jsonc, its startup
 # migrations rewrite that file and refuse a symlink, and
 # ~/.omo/agent/settings.json is omo's own state. The package wrapper sets
 # OMO_SEND_ANONYMOUS_TELEMETRY=0 (PostHog off).

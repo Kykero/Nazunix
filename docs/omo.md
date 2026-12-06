@@ -47,8 +47,10 @@ Tokens live in `~/.omo/agent/auth.json` (mode 0600), never in the repo.
 ## State and config
 
 Everything is under `~/.omo`, not XDG: `agent/` holds `auth.json`,
-`settings.json`, sessions and logs; `memory/` holds agent memory. None of
-it is managed by home-manager. `settings.json` is rewritten by omo itself
+`settings.json`, sessions and logs; `memory/` holds agent memory.
+home-manager only sets the rea server in `agent/mcp.json`
+(`homes/ai/rea.nix`) and keeps the rest of that file.
+`settings.json` is rewritten by omo itself
 (`/model`, `/settings`), and the migrations that run at startup rewrite
 `~/.omo/omo.jsonc` and refuse a symlink, so neither is linked from the
 repo. omo runs with no `omo.jsonc` at all.

@@ -1,8 +1,8 @@
 # rea (morluto): reverse-engineering tools for agents, from native binaries
 # to JavaScript/Electron apps and websites. One aspect brings what
-# `rea setup` would: the `rea` command, its MCP server registered in Claude
-# Code, the matching reverse-engineer-anything skill, and a native analysis
-# engine.
+# `rea setup` would: the `rea` command, its MCP server and the matching
+# reverse-engineer-anything skill for Claude Code and OmO (which reads
+# ~/.agents/skills), and a native analysis engine.
 #
 # Not in nixpkgs. The npm release bundles its dependencies, so the pinned
 # tarball runs straight from the store with nixpkgs' Node, nothing is
@@ -15,7 +15,7 @@
 # from the environment.
 #
 # The MCP entry is set in ~/.claude.json like context7
-# (claude-mcp-context7.nix).
+# (claude-mcp-context7.nix), and the same way in OmO's mcp.json.
 { ... }:
 {
   den.aspects.home-rea.provides.to-users.homeManager =
@@ -52,18 +52,21 @@
 
       home.file.".claude/skills/reverse-engineer-anything".source =
         "${src}/skills/reverse-engineer-anything";
+      home.file.".agents/skills/reverse-engineer-anything".source =
+        "${src}/skills/reverse-engineer-anything";
 
-      home.activation.claudeMcpRea = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        f="${config.home.homeDirectory}/.claude.json"
-        old='{}'
-        [ -s "$f" ] && old=$(cat "$f")
-        new=$(printf '%s' "$old" | ${lib.getExe pkgs.jq} --slurpfile s ${server} '.mcpServers.rea = $s[0]')
-        if [ "$new" != "$(printf '%s' "$old" | ${lib.getExe pkgs.jq} .)" ]; then
-          tmp=$(mktemp)
-          printf '%s\n' "$new" > "$tmp"
-          run install -m 600 "$tmp" "$f"
-          rm -f "$tmp"
-        fi
+      home.activation.mcpRea = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        for f in "${config.home.homeDirectory}"/{.claude.json,.omo/agent/mcp.json}; do
+          old='{}'
+          [ -s "$f" ] && old=$(cat "$f")
+          new=$(printf '%s' "$old" | ${lib.getExe pkgs.jq} --slurpfile s ${server} '.mcpServers.rea = $s[0]')
+          if [ "$new" != "$(printf '%s' "$old" | ${lib.getExe pkgs.jq} .)" ]; then
+            tmp=$(mktemp)
+            printf '%s\n' "$new" > "$tmp"
+            run install -D -m 600 "$tmp" "$f"
+            rm -f "$tmp"
+          fi
+        done
       '';
     };
 }

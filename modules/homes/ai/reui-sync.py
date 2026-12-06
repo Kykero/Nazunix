@@ -35,11 +35,17 @@ def set_server(file, entry):
         write_private(file, json.dumps(config, indent=2, ensure_ascii=False) + "\n")
 
 
-def add_codex_server(file):
+def set_codex_server(file, has_key):
     text = file.read_text() if file.exists() else ""
-    if "reui" not in tomllib.loads(text).get("mcp_servers", {}):
-        table = f'[mcp_servers.reui]\nurl = "{MCP_URL}"\n'
+    header = "[mcp_servers.reui]\n"
+    bearer = f'bearer_token_env_var = "{KEY}"\n' if has_key else ""
+    entry = tomllib.loads(text).get("mcp_servers", {}).get("reui")
+    if entry is None:
+        table = f'{header}url = "{MCP_URL}"\n{bearer}'
         write_private(file, f"{text.rstrip()}\n\n{table}".lstrip())
+    elif entry == {"url": MCP_URL} and bearer:
+        # written by an earlier switch, before the key was added
+        write_private(file, text.replace(header, header + bearer, 1))
 
 
 def fetch_skill():
@@ -78,12 +84,15 @@ def install_skill(target, files):
 def main():
     home = Path(sys.argv[1])
 
+    has_key = bool(read_json(home / ".claude/settings.json").get("env", {}).get(KEY))
     claude = {"type": "http", "url": MCP_URL}
-    if KEY in read_json(home / ".claude/settings.json").get("env", {}):
+    omo = {"type": "http", "url": MCP_URL}
+    if has_key:
         claude["headers"] = {"Authorization": f"Bearer ${{{KEY}}}"}
+        omo["bearerTokenEnv"] = KEY
     set_server(home / ".claude.json", claude)
-    set_server(home / ".omo/agent/mcp.json", {"type": "http", "url": MCP_URL})
-    add_codex_server(home / ".codex/config.toml")
+    set_server(home / ".omo/agent/mcp.json", omo)
+    set_codex_server(home / ".codex/config.toml", has_key)
 
     try:
         files = fetch_skill()

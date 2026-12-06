@@ -20,10 +20,13 @@
 # `claude`. So omo runs its Claude Code through `omo-claude`: the same
 # llm-agents claude-code wrapper, exec'd under that name, which herdr does
 # not recognize, leaving omo's own report in charge.
+#
+# The launcher also loads the ReUI license key for omo's MCP client
+# (reui.nix).
 { inputs, ... }:
 {
   den.aspects.home-omo.provides.to-users.homeManager =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
       agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
       omoClaude = pkgs.runCommand "omo-claude" { } ''
@@ -33,6 +36,7 @@
         chmod +x $out/bin/omo-claude
       '';
       omo = pkgs.writeShellScriptBin "omo" ''
+        . ${config.reui.loadKey}
         export CLAUDE_CODE_EXECUTABLE=${omoClaude}/bin/omo-claude
         exec ${agents.omo-ai}/bin/omo "$@"
       '';

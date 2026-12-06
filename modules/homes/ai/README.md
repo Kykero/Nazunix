@@ -108,9 +108,10 @@ Done once per machine, by hand, and never in the repo:
 - `clauth login <name> --codex` to adopt the Codex login, so clauth shows its
   5h/7d usage and tags codex panes.
 - In `omo`: `/login anthropic-subscription` (not `/login anthropic`, billed
-  per token), `/login chatgpt-subscription`, `/model`, `/mcp auth reui`.
-- ReUI in Claude Code: `env.REUI_LICENSE_KEY` in `~/.claude/settings.json`,
-  then a switch; without a key, sign in from `/mcp`.
+  per token), `/login chatgpt-subscription`, `/model`.
+- ReUI: `env.REUI_LICENSE_KEY` in `~/.claude/settings.json`, then a switch;
+  Claude Code, OmO and Codex all use it. Without a key, sign in to each:
+  `/mcp` in Claude Code, `/mcp auth reui` in OmO, `codex mcp login reui`.
 - Signing in to the desktop apps.
 - Collie: tailnet HTTPS, `.env` in `herdr plugin config-dir herdr.collie`,
   its `start` action, `collie pair`.

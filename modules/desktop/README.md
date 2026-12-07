@@ -51,7 +51,7 @@ desktop apps. One concern per file; most files define one
 | `obsidian.nix` | `desktop-obsidian` | Obsidian through `programs.obsidian`, with its CLI. |
 | `mail.nix` | `desktop-mail` | Aerion mail client, with the OAuth helper for Gmail and Microsoft. |
 | `outlook.nix` | `desktop-outlook` | Outlook on the web in a chromeless Chromium window with its own profile; links open in the default browser. |
-| `teams.nix` | `desktop-teams` | teams-for-linux. |
+| `teams.nix` | `desktop-teams` | teams-for-linux, with its multi-account switcher enabled. |
 | `whatsapp.nix` | `desktop-whatsapp` | whatsapp-electron. |
 | `discord.nix` | `desktop-discord` | Official Discord client (unfree). |
 | `proton.nix` | `desktop-proton` | Proton Calendar as a Chromium web app (Proton profile shared by future apps). |

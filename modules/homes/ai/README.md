@@ -23,6 +23,7 @@ during bootstrap. Most packages come from the `llm-agents` flake input
 | `reui.nix`, `reui-sync.py` | `home-reui` | ReUI: its skill for Claude Code and OmO, refreshed from upstream on every switch, and its MCP server for Claude Code, OmO and Codex |
 | `rtk.nix` | `home-rtk` | rtk PreToolUse hook that compacts Bash output; `RTK.md` imported by the global `CLAUDE.md` |
 | `graphify.nix` | `home-graphify` | graphify and its `/graphify` skill for Claude Code and OmO |
+| `agent-direnv.nix`, `agent-direnv.md` | `home-agent-direnv` | global rule for Claude Code and OmO: run a project's commands through `direnv exec` |
 | `clauth.nix` | `home-clauth` | multi-account manager for Claude Code and Codex, plus its herdr plugin |
 | `herdr.nix` | `home-herdr` | herdr itself; defines the `herdr.settings` and `herdr.plugins` options |
 | `herdr-integrations.nix` | `home-herdr-integrations` | `herdr integration install claude` and `codex` on every switch |

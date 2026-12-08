@@ -1,10 +1,13 @@
 # OmO standalone (omo-ai from llm-agents, binary `omo`): the OMO plugin on
 # the senpi engine, a fork of pi. On trial alongside herdr, which stays:
 # omo shows one session per TUI, with no view of which agents need you.
-# Sign-ins happen inside the TUI, never in the repo (docs/omo.md): Claude
-# through `/login anthropic-subscription` (never `/login anthropic`, billed
-# per token), ChatGPT through `/login chatgpt-subscription`. Tokens land in
-# ~/.omo/agent/auth.json.
+# For Claude, omo uses the machine's Claude Code login: upstream keeps that
+# off by default, so the launcher turns it on (SENPI_CLAUDE_SDK_OAUTH_ENABLED,
+# which an environment value still overrides). Other sign-ins happen inside
+# the TUI, never in the repo (docs/omo.md): ChatGPT through
+# `/login chatgpt-subscription`, a separate Claude account through
+# `/login anthropic-subscription` (never `/login anthropic`, billed per
+# token). Tokens land under ~/.omo/agent.
 #
 # No config is managed here (rea.nix and reui.nix add their MCP servers to
 # ~/.omo/agent/mcp.json). omo runs without ~/.omo/omo.jsonc, its startup
@@ -38,6 +41,7 @@
       omo = pkgs.writeShellScriptBin "omo" ''
         . ${config.reui.loadKey}
         export CLAUDE_CODE_EXECUTABLE=${omoClaude}/bin/omo-claude
+        export SENPI_CLAUDE_SDK_OAUTH_ENABLED="''${SENPI_CLAUDE_SDK_OAUTH_ENABLED:-true}"
         exec ${agents.omo-ai}/bin/omo "$@"
       '';
     in

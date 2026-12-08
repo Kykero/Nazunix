@@ -112,8 +112,9 @@ Done once per machine, by hand, and never in the repo:
 - `clauth capture <name>` or `clauth login <name>` for each Claude account.
 - `clauth login <name> --codex` to adopt the Codex login, so clauth shows its
   5h/7d usage and tags codex panes.
-- In `omo`: `/login anthropic-subscription` (not `/login anthropic`, billed
-  per token), `/login chatgpt-subscription`, `/model`.
+- In `omo`: `/login chatgpt-subscription`, `/model`. Claude uses Claude Code's
+  login; for another account, `/login anthropic-subscription` (not
+  `/login anthropic`, billed per token).
 - ReUI: `env.REUI_LICENSE_KEY` in `~/.claude/settings.json`, then a switch;
   Claude Code, OmO and Codex all use it. Without a key, sign in to each:
   `/mcp` in Claude Code, `/mcp auth reui` in OmO, `codex mcp login reui`.

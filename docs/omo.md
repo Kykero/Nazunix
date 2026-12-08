@@ -20,9 +20,15 @@ What Nix provides, and what stays imperative:
 
 ## Sign in
 
+Claude needs no sign-in of its own: the launcher sets
+`SENPI_CLAUDE_SDK_OAUTH_ENABLED`, so omo uses the machine's Claude Code login,
+the same account and the same quota. An account stored by `/login` wins over
+it; `/logout` goes back to Claude Code's.
+
 There is no login subcommand. Sign-ins are slash commands inside `omo`:
 
-1. `omo`, then `/login anthropic-subscription`. Sign in in the browser.
+1. For a separate Claude account only: `/login anthropic-subscription`, in the
+   browser, or "Copy code login (headless)" over SSH.
    This provider drives the real Claude Code (the llm-agents `claude`, set
    by the package wrapper), so that Claude Code must be recent enough for
    the chosen model.

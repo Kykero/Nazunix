@@ -6,7 +6,7 @@ The user's shells and terminal session.
 | --- | --- | --- |
 | `fish.nix` | `home-fish` | fish as every user's login shell (`den.batteries.user-shell "fish"`), no greeting, `ll`/`la` aliases |
 | `bash.nix` | `home-bash` | bash kept for scripts and recovery: completion, deduplicated history, `ll`/`la`/`..` aliases |
-| `direnv.nix` | `direnv` | direnv with nix-direnv (cached, gc-rooted environments), silent; hooked into fish by home-manager |
+| `direnv.nix` | `direnv` | direnv with nix-direnv (cached, gc-rooted environments), silent; every `.envrc` under the home directory is allowed automatically; hooked into fish by home-manager |
 | `search.nix` | `home-search` | fd and ripgrep, also the sources of television's files and text channels |
 | `tmux.nix` | `home-tmux` | tmux: mouse, no escape delay, resurrect + continuum, Ctrl+hjkl / Alt+hjkl shared with Neovim |
 | `tmux-status.nix` | `home-tmux-status` | one-line status bar at the top, terminal palette colors only |

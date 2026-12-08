@@ -86,7 +86,7 @@ during bootstrap. Most packages come from the `llm-agents` flake input
    coordinator. It proposes threads, each a `claude` pane on its own worktree
    and branch; the tab bar counts what needs you, and `$hp_sub` in the
    sidebar carries each thread's state.
-5. Watch a session with `prefix+shift+z` (zoetrope split on the focused claude
+5. Watch a session with `prefix+shift+z` (zoetrope tab for the focused claude
    or codex pane), or `omo-graph` in any pane for every live session,
    omo's Claude children included.
 6. Away from the desk, Collie on the phone shows which agents need you and

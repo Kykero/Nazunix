@@ -59,13 +59,13 @@ it again.
 ## zoetrope
 
 Draws the focused agent's session as a live flow graph. Focus an agent
-pane and press `prefix+shift+z`: the graph opens split beside the pane and
+pane and press `prefix+shift+z`: the graph opens in its own tab and
 follows the session; the same key with the graph focused closes it. The
 other placements stay actions:
 
 ```bash
-herdr plugin action invoke open --plugin furkankly.zoetrope       # overlay
-herdr plugin action invoke open-tab --plugin furkankly.zoetrope   # own tab
+herdr plugin action invoke open --plugin furkankly.zoetrope         # overlay
+herdr plugin action invoke open-split --plugin furkankly.zoetrope   # split
 ```
 
 `zoe <id>` or `zoe <file>` also works on its own, and replays a finished

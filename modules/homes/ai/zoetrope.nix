@@ -1,10 +1,11 @@
 # zoetrope (`zoe`): draws a coding agent's session as a live flow graph.
 # Its herdr plugin, linked from the same release's source, only launches
-# `zoe` (and reads herdr's JSON with jq). `prefix+shift+z` opens the graph
-# split beside the focused agent pane and closes it again; the overlay and
-# tab placements stay plugin actions. The release binaries are static
-# (musl), so they run on NixOS as shipped. Bump `version`, both binary
-# hashes (the release's .sha512 files) and the source hash together.
+# `zoe` (and reads herdr's JSON with jq). `prefix+shift+z` opens the focused
+# agent pane's graph in its own tab, since a split leaves it too narrow to
+# read, and closes it again; the overlay and split placements stay plugin
+# actions. The release binaries are static (musl), so they run on NixOS as
+# shipped. Bump `version`, both binary hashes (the release's .sha512 files)
+# and the source hash together.
 { ... }:
 {
   den.aspects.home-zoetrope.provides.to-users.homeManager =
@@ -60,8 +61,8 @@
         {
           key = "prefix+shift+z";
           type = "plugin_action";
-          command = "furkankly.zoetrope.open-split";
-          description = "zoetrope: session graph (split)";
+          command = "furkankly.zoetrope.open-tab";
+          description = "zoetrope: session graph (tab)";
         }
       ];
     };

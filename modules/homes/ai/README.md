@@ -1,9 +1,12 @@
 # AI: coding agents and everything around them
 
 The coding agents (Claude Code, Codex, OmO), the herdr multiplexer that runs
-them, its plugins, and the Claude Code tooling. Every aspect here is listed in
-`den.aspects.profile-ai` ([`profiles/ai.nix`](../../profiles/ai.nix)), which
-only the `full` profile includes, so the `-base` gateways never pull any of it
+them, its plugins, and the Claude Code tooling.
+Every aspect here is listed in `den.aspects.profile-ai-headless`
+([`profiles/ai-headless.nix`](../../profiles/ai-headless.nix)), except the two
+desktop apps, which `den.aspects.profile-ai`
+([`profiles/ai.nix`](../../profiles/ai.nix)) adds to it. Only the `full`
+profile includes the latter, so the `-base` gateways never pull any of it
 during bootstrap. Most packages come from the `llm-agents` flake input
 (numtide cache).
 
@@ -33,6 +36,7 @@ during bootstrap. Most packages come from the `llm-agents` flake input
 | `omo-pi.nix` | `home-omo-pi` | a `pi` that execs `omo`, so OmO is herdr-projects' coordinator |
 | `omo-graph.nix`, `omo-graph.sh` | `home-omo-graph` | `omo-graph`: pick any live agent session and watch it in `zoe` |
 | `collie.nix` | `home-collie` | Collie, the phone web app for the agents in herdr, and its herdr plugin |
+| `export.nix` | none (`homeModules.ai`) | everything but the desktop apps as one home-manager module, for other flakes |
 
 ## How the pieces fit
 
@@ -119,6 +123,23 @@ Done once per machine, by hand, and never in the repo:
 
 Tokens and state stay in `~/.claude`, `~/.codex`, `~/.clauth`, `~/.omo`,
 `~/.herdr-projects` and `~/.config/herdr/plugins/config/herdr.collie`.
+
+## From another flake
+
+`homeModules.ai` is `profile-ai-headless` as a plain home-manager module; the
+importing flake does not need den:
+
+```nix
+home-manager.users.<name>.imports = [ inputs.nazunix.homeModules.ai ];
+```
+
+- Let `nixpkgs` and `home-manager` follow the importer's, but not
+  `llm-agents`' own nixpkgs: its cache would stop matching.
+- Add `https://cache.numtide.com` and its key (`nix/caches.nix`) there, or
+  codex and herdr are compiled from source.
+- If home-manager does not manage the shell, export `PI_CODING_AGENT_DIR`
+  another way (`omo-pi.nix`).
+- The sign-ins above are done on that machine too.
 
 ## Details
 

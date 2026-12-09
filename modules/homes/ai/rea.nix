@@ -1,8 +1,13 @@
 # rea (morluto): reverse-engineering tools for agents, from native binaries
 # to JavaScript/Electron apps and websites. One aspect brings what
 # `rea setup` would: the `rea` command, its MCP server and the matching
-# reverse-engineer-anything skill for Claude Code and OmO (which reads
-# ~/.agents/skills), and a native analysis engine.
+# reverse-engineer-anything skill for Claude Code, and a native analysis
+# engine.
+#
+# Claude Code only, not OmO. omo refreshes rea's tool list (255 tools) every
+# couple of seconds and rewrites its whole MCP cache (~14 MB) each time,
+# which kept omo near two cores and swapping dazai. The skill without the
+# server would only send omo to `rea setup`, so it is not linked either.
 #
 # Not in nixpkgs. The npm release bundles its dependencies, so the pinned
 # tarball runs straight from the store with nixpkgs' Node, nothing is
@@ -15,7 +20,8 @@
 # from the environment.
 #
 # The MCP entry is set in ~/.claude.json like context7
-# (claude-mcp-context7.nix), and the same way in OmO's mcp.json.
+# (claude-mcp-context7.nix). The activation also removes the entry an earlier
+# generation set in OmO's ~/.omo/agent/mcp.json.
 { ... }:
 {
   den.aspects.home-rea.provides.to-users.homeManager =
@@ -52,21 +58,28 @@
 
       home.file.".claude/skills/reverse-engineer-anything".source =
         "${src}/skills/reverse-engineer-anything";
-      home.file.".agents/skills/reverse-engineer-anything".source =
-        "${src}/skills/reverse-engineer-anything";
 
       home.activation.mcpRea = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        for f in "${config.home.homeDirectory}"/{.claude.json,.omo/agent/mcp.json}; do
-          old='{}'
-          [ -s "$f" ] && old=$(cat "$f")
-          new=$(printf '%s' "$old" | ${lib.getExe pkgs.jq} --slurpfile s ${server} '.mcpServers.rea = $s[0]')
-          if [ "$new" != "$(printf '%s' "$old" | ${lib.getExe pkgs.jq} .)" ]; then
-            tmp=$(mktemp)
-            printf '%s\n' "$new" > "$tmp"
-            run install -D -m 600 "$tmp" "$f"
-            rm -f "$tmp"
-          fi
-        done
+        jq=${lib.getExe pkgs.jq}
+
+        f="${config.home.homeDirectory}/.claude.json"
+        old='{}'
+        [ -s "$f" ] && old=$(cat "$f")
+        new=$(printf '%s' "$old" | $jq --slurpfile s ${server} '.mcpServers.rea = $s[0]')
+        if [ "$new" != "$(printf '%s' "$old" | $jq .)" ]; then
+          tmp=$(mktemp)
+          printf '%s\n' "$new" > "$tmp"
+          run install -D -m 600 "$tmp" "$f"
+          rm -f "$tmp"
+        fi
+
+        f="${config.home.homeDirectory}/.omo/agent/mcp.json"
+        if [ -s "$f" ] && $jq -e '.mcpServers.rea' "$f" > /dev/null; then
+          tmp=$(mktemp)
+          $jq 'del(.mcpServers.rea)' "$f" > "$tmp"
+          run install -m 600 "$tmp" "$f"
+          rm -f "$tmp"
+        fi
       '';
     };
 }

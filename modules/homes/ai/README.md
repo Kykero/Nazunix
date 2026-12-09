@@ -22,7 +22,7 @@ during bootstrap. Most packages come from the `llm-agents` flake input
 | `superclaude.nix` | `home-superclaude` | SuperClaude `/sc:*` commands and persona agents, vendored from the tagged source |
 | `claude-mcp-context7.nix` | `home-claude-mcp-context7` | context7 MCP server (library docs), from nixpkgs |
 | `claude-mcp-serena.nix` | `home-claude-mcp-serena` | serena MCP server (LSP symbol lookup and edits), run through `uvx` at a pinned tag |
-| `rea.nix` | `home-rea` | rea (reverse engineering): the `rea` command, its MCP server and skill for Claude Code and OmO, with Ghidra and its JDK as the native engine |
+| `rea.nix` | `home-rea` | rea (reverse engineering): the `rea` command, its MCP server and skill for Claude Code (not OmO), with Ghidra and its JDK as the native engine |
 | `reui.nix`, `reui-sync.py` | `home-reui` | ReUI: its skill for Claude Code and OmO, refreshed from upstream on every switch, and its MCP server for Claude Code, OmO and Codex |
 | `rtk.nix` | `home-rtk` | rtk PreToolUse hook that compacts Bash output; `RTK.md` imported by the global `CLAUDE.md` |
 | `graphify.nix` | `home-graphify` | graphify and its `/graphify` skill for Claude Code and OmO |
@@ -50,8 +50,8 @@ during bootstrap. Most packages come from the `llm-agents` flake input
   (`rtk.nix`), herdr's session hook (`herdr-integrations.nix`) and
   herdr-projects' progress hooks (`herdr-projects.nix`, which runs after the
   other three). The MCP servers set one key each under `mcpServers` in
-  `~/.claude.json`, which is what `claude mcp add -s user` would do; rea and
-  ReUI set theirs in OmO's `~/.omo/agent/mcp.json` too.
+  `~/.claude.json`, which is what `claude mcp add -s user` would do; ReUI
+  sets its own in OmO's `~/.omo/agent/mcp.json` too.
   `~/.claude/CLAUDE.md` is linked, built from the lines `rtk.nix` and
   `graphify.nix` contribute.
 - **herdr as the hub.** Any aspect can add to `herdr.settings` (becomes

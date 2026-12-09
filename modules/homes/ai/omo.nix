@@ -9,8 +9,8 @@
 # `/login anthropic-subscription` (never `/login anthropic`, billed per
 # token). Tokens land under ~/.omo/agent.
 #
-# No config is managed here (rea.nix and reui.nix add their MCP servers to
-# ~/.omo/agent/mcp.json). omo runs without ~/.omo/omo.jsonc, its startup
+# No config is managed here (reui.nix adds its MCP server to
+# ~/.omo/agent/mcp.json; rea.nix keeps rea out of it). omo runs without ~/.omo/omo.jsonc, its startup
 # migrations rewrite that file and refuse a symlink, and
 # ~/.omo/agent/settings.json is omo's own state. The package wrapper sets
 # OMO_SEND_ANONYMOUS_TELEMETRY=0 (PostHog off).

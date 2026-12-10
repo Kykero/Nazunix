@@ -29,6 +29,7 @@
       den.aspects.home-claude-mcp-serena
       den.aspects.home-rea
       den.aspects.home-reui
+      den.aspects.home-runpod
       den.aspects.home-rtk
       den.aspects.home-graphify
     ];

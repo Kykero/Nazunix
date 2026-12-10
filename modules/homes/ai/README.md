@@ -24,6 +24,7 @@ during bootstrap. Most packages come from the `llm-agents` flake input
 | `claude-mcp-serena.nix` | `home-claude-mcp-serena` | serena MCP server (LSP symbol lookup and edits), run through `uvx` at a pinned tag |
 | `rea.nix` | `home-rea` | rea (reverse engineering): the `rea` command, its MCP server and skill for Claude Code (not OmO), with Ghidra and its JDK as the native engine |
 | `reui.nix`, `reui-sync.py` | `home-reui` | ReUI: its skill for Claude Code and OmO, refreshed from upstream on every switch, and its MCP server for Claude Code, OmO and Codex |
+| `runpod.nix`, `runpod-mcp.sh` | `home-runpod` | Registers the hosted Runpod MCP server in OmO; does not create cloud resources |
 | `rtk.nix` | `home-rtk` | rtk PreToolUse hook that compacts Bash output; `RTK.md` imported by the global `CLAUDE.md` |
 | `graphify.nix` | `home-graphify` | graphify and its `/graphify` skill for Claude Code and OmO |
 | `agent-direnv.nix`, `agent-direnv.md` | `home-agent-direnv` | global rule for Claude Code, OmO and Codex (a marked block in `~/.codex/AGENTS.md`): run a project's commands through `direnv exec` |
@@ -118,6 +119,8 @@ Done once per machine, by hand, and never in the repo:
 - ReUI: `env.REUI_LICENSE_KEY` in `~/.claude/settings.json`, then a switch;
   Claude Code, OmO and Codex all use it. Without a key, sign in to each:
   `/mcp` in Claude Code, `/mcp auth reui` in OmO, `codex mcp login reui`.
+- Runpod: after switching, start a fresh `omo` session, use `/mcp auth runpod`
+  and approve the browser sign-in. Check `/mcp` for `runpod`. No key belongs in Nix.
 - Signing in to the desktop apps.
 - Collie: tailnet HTTPS, `.env` in `herdr plugin config-dir herdr.collie`,
   its `start` action, `collie pair`.

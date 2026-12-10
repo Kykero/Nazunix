@@ -54,8 +54,8 @@ Tokens live in `~/.omo/agent/auth.json` (mode 0600), never in the repo.
 
 Everything is under `~/.omo`, not XDG: `agent/` holds `auth.json`,
 `settings.json`, sessions and logs; `memory/` holds agent memory.
-home-manager only sets the ReUI server in `agent/mcp.json`
-(`homes/ai/reui.nix`) and keeps the rest of that file. rea stays out of
+home-manager sets the ReUI and Runpod servers in `agent/mcp.json`
+(`homes/ai/reui.nix` and `homes/ai/runpod.nix`) and keeps the rest of that file. rea stays out of
 omo (`homes/ai/rea.nix`): omo re-listed its 255 tools every few seconds.
 `settings.json` is rewritten by omo itself
 (`/model`, `/settings`), and the migrations that run at startup rewrite

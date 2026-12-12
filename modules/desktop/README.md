@@ -16,6 +16,7 @@ desktop apps. One concern per file; most files define one
 | `niri-focus-follows-mouse.nix` | `desktop-niri-focus-follows-mouse` | Focus follows the pointer, without scrolling the view. |
 | `niri-blur.nix` | `desktop-niri-blur` | Background blur behind windows and Noctalia's surfaces, appended as raw KDL. |
 | `niri-xwayland.nix` | `desktop-niri-xwayland` | xwayland-satellite in `PATH` so niri can start X11 clients. |
+| `agent-runtime.nix` | `desktop-agent-runtime` | nix-ld and the GCC runtime for OmO's downloaded Linux desktop engine; does not grant desktop permissions. |
 | `noctalia.nix` | `desktop-noctalia` | Noctalia shell (bar, launcher, notifications, lock screen); seeds its config once. |
 | `greeter.nix` | `desktop-greeter` | Noctalia's greetd greeter, with passwordless appearance sync. |
 | `gtk-theme.nix` | `desktop-gtk-theme` | GTK follows Noctalia's colours; owns `gtk-4.0/gtk.css` so other aspects can add sheets. |

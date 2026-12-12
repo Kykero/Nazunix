@@ -71,6 +71,23 @@ project-local settings or skills.
 The package wrapper sets `OMO_SEND_ANONYMOUS_TELEMETRY=0`, which turns off
 OmO's PostHog usage telemetry.
 
+## Desktop control on NixOS
+
+The desktop profile includes `desktop-agent-runtime`, which enables
+`programs.nix-ld` and supplies the GCC runtime. OmO downloads and verifies
+its own desktop engine; the generic Linux executable needs this loader.
+Without it, the engine exits with code 127 before its protocol handshake.
+The configuration takes effect after a system switch.
+
+The loader does not grant capture or input permissions. In the graphical
+session, check `/computer status` and approve any desktop portal prompt.
+Over SSH, the engine must reach the same user's graphical session bus and
+Wayland socket. Do not copy browser cookies or disable the emergency stop
+to work around missing permissions.
+
+Playwright and desktop control are separate routes. An automation browser
+does not automatically have the login state of the existing Zen window.
+
 ## Coordinator of herdr-projects
 
 OmO is the default coordinator of herdr-projects projects: a `pi` on

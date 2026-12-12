@@ -34,7 +34,7 @@ same disk layout and kernel modules.
 
 Current machines: `dazai` (laptop: zram, laptop power, Steam only) and
 `yamori` (desktop and builder: full `gaming` bundle, VimTeX with
-texlive-full through `neovim-tex`, no zram).
+texlive-full through `neovim-tex`, zram through `gaming`).
 
 ## Adding a machine
 

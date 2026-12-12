@@ -22,7 +22,9 @@ system tools. Each file defines one den aspect with a `nixos` class.
 - Hardware aspects (`hosts/<machine>/<machine>.nix`, `<machine>-hw`), so
   both the full and the `-base` entity get them:
   - `dazai-hw`: `boot-grub-efi`, `zram`, `laptop-power`, `windows-dualboot`.
-  - `yamori-hw`: `boot-grub-efi`, `windows-dualboot` (no zram, 32GB RAM).
+  - `yamori-hw`: `boot-grub-efi`, `windows-dualboot`.
+- `gaming._.memory` (`gaming/memory.nix`, through `gaming._.steam`):
+  `zram`, on every host that games (the full `yamori` entity).
 - New hosts made by `den-bootstrap` get `zram` when the machine has less
   than 16GB of RAM (`templates/host/host.nix.in`).
 

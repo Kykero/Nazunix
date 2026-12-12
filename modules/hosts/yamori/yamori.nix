@@ -2,7 +2,7 @@
 {
   # shared hardware aspect for the desktop.
   # disko.nix (and later hardware.nix) write into yamori-hw.
-  # no zram here: 32GB RAM, kernel defaults are fine
+  # zram comes with gaming (gaming._.memory), on the full entity only.
   den.aspects.yamori-hw.includes = [
     den.aspects.boot-grub-efi
     den.aspects.windows-dualboot

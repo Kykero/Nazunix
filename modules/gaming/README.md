@@ -7,6 +7,7 @@ per file under `gaming.provides`.
 | --- | --- | --- |
 | `gaming.nix` | `gaming` | The full bundle: includes `steam`, `proton-ge`, `protontricks`, `prism`, `wine`, `sunshine` and `moonlight`. |
 | `steam.nix` | `gaming._.steam` | `programs.steam` at the NixOS level (32-bit graphics, controller udev rules, Remote Play firewall ports). |
+| `memory.nix` | `gaming._.memory` | Memory safety net, included by `steam` so every gaming host gets it: `zram`, and MGLRU `min_ttl_ms` = 1000 so the kernel OOM killer takes a leaking game instead of the desktop thrashing. |
 | `proton-ge.nix` | `gaming._.proton-ge` | GE-Proton as an extra Steam compat tool, for Wine's Wayland driver (keyboard layout switching in games). |
 | `protontricks.nix` | `gaming._.protontricks` | winetricks for the Wine prefixes of Proton games (`programs.steam.protontricks`). |
 | `prism.nix` | `gaming._.prism` | Prism Launcher for Minecraft, in the users' `home.packages`. |

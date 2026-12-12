@@ -8,6 +8,7 @@
     protontricks
     prism
     me3
+    split-lock
     wine
     sunshine
     moonlight

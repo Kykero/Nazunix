@@ -25,7 +25,7 @@
       den.aspects.profile-comms
       den.aspects.desktop-obsidian
       den.aspects.desktop-proton
-      den.aspects.desktop-minopanda
+      den.aspects.desktop-deeptutor
       den.aspects.desktop-onedrive
       den.aspects.desktop-localsend
       den.aspects.desktop-audio

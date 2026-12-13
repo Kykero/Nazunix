@@ -1,4 +1,4 @@
-# Minopanda: the web UI served on port 10000 by the tailnet node `minopanda`,
+# DeepTutor: the web UI served on port 10000 by the tailnet node `minopanda`,
 # opened as a web app in a chromeless Chromium window (--app), like Proton
 # Calendar (proton.nix). The tailnet's MagicDNS suffix identifies the tailnet,
 # so it never enters the repo: the wrapper reads it from the local tailscale
@@ -6,28 +6,28 @@
 # needs (the short name would fail TLS).
 { ... }:
 {
-  den.aspects.desktop-minopanda.provides.to-users.homeManager =
+  den.aspects.desktop-deeptutor.provides.to-users.homeManager =
     { pkgs, lib, ... }:
     let
-      minopanda = pkgs.writeShellScriptBin "minopanda" ''
+      deeptutor = pkgs.writeShellScriptBin "deeptutor" ''
         suffix=$(${lib.getExe pkgs.tailscale} status --json \
           | ${lib.getExe pkgs.jq} -r '.MagicDNSSuffix // empty')
         if [ -z "$suffix" ]; then
-          echo "minopanda: tailscale is not connected, no MagicDNS suffix" >&2
+          echo "deeptutor: tailscale is not connected, no MagicDNS suffix" >&2
           exit 1
         fi
         exec ${lib.getExe pkgs.chromium} \
-          --user-data-dir="''${XDG_DATA_HOME:-$HOME/.local/share}/minopanda-webapp" \
+          --user-data-dir="''${XDG_DATA_HOME:-$HOME/.local/share}/deeptutor-webapp" \
           --app="https://minopanda.$suffix:10000/" "$@"
       '';
     in
     {
-      home.packages = [ minopanda ];
+      home.packages = [ deeptutor ];
 
-      xdg.desktopEntries.minopanda = {
-        name = "Minopanda";
+      xdg.desktopEntries.deeptutor = {
+        name = "DeepTutor";
         genericName = "Web app";
-        exec = "minopanda";
+        exec = "deeptutor";
         icon = "applications-internet";
         categories = [ "Network" ];
       };

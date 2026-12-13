@@ -28,7 +28,7 @@
         name = "DeepTutor";
         genericName = "Web app";
         exec = "deeptutor";
-        icon = "applications-internet";
+        icon = ./deeptutor.png;
         categories = [ "Network" ];
       };
     };

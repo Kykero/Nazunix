@@ -1,6 +1,6 @@
 # VimTeX + texlive-full + zathura SyncTeX. Not part of vimzuna.nvim
 # (texlive-full is several GB): `neovim-tex` forwards it into nvf on the
-# hosts that include it (yamori only, modules/hosts/yamori/yamori.nix).
+# hosts that include it (yamori and dazai, modules/hosts/<machine>/<machine>.nix).
 { vimzuna, vimzunaForward, ... }:
 {
   den.aspects.neovim-tex.includes = [

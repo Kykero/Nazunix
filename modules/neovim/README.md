@@ -40,13 +40,13 @@ installed on every host by the base profile.
 | `autopairs.nix` | `vimzuna.autopairs` | nvim-autopairs |
 | `lsp.nix` | `vimzuna.lsp` | LSP, blink-cmp, format on save, trouble, lightbulb, `<leader>lf` format |
 | `languages.nix` | `vimzuna.languages` | treesitter, formatters and LSPs for Nix (nixd, nixfmt), Markdown, Bash, Python (basedpyright, debugpy), JSON, Java |
-| `vimtex.nix` | `vimzuna.vimtex`, `den.aspects.neovim-tex` | VimTeX, texlive-full, zathura SyncTeX; on `yamori` only, through `neovim-tex` |
+| `vimtex.nix` | `vimzuna.vimtex`, `den.aspects.neovim-tex` | VimTeX, texlive-full, zathura SyncTeX; on `yamori` and `dazai`, through `neovim-tex` |
 
 ## Notes
 
 - `vimtex` is left out of `vimzuna.nvim` because texlive-full is several
-  GB; a host gets it by including `den.aspects.neovim-tex` (today only
-  `yamori`, in `modules/hosts/yamori/yamori.nix`).
+  GB; a host gets it by including `den.aspects.neovim-tex` (today
+  `yamori` and `dazai`, in `modules/hosts/<machine>/<machine>.nix`).
 - claudecode.nvim does not provide the `claude` CLI: that comes with the
   full profile, see [`../homes/ai/`](../homes/ai/README.md). Inside tmux,
   Claude opens in a new pane on the right (external terminal provider);

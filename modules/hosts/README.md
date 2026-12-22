@@ -38,10 +38,9 @@ through `neovim-tex`),
 `yamori` (desktop and builder: full `gaming` bundle, VimTeX with
 texlive-full through `neovim-tex`, zram through `gaming`) and
 `ruri` (AMD desktop, Ryzen 7 9800X3D + RX 9070 XT: same as `yamori`,
-OpenCL through ROCm, Trofeo Vision LCD; shares its disk with Windows, so it
-has `filesystems.nix` instead of `disko.nix` and is installed by hand, see
-[docs/install.md](../../docs/install.md) section 3b; `hardware.nix` is a
-placeholder until replaced after the first boot).
+OpenCL through ROCm, Trofeo Vision LCD; NixOS takes the whole disk, Windows
+may come later in space freed for it; `hardware.nix` is a placeholder until
+`den-bootstrap` regenerates it on the first install).
 
 ## Adding a machine
 

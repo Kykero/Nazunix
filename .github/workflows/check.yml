@@ -39,7 +39,7 @@ jobs:
       - name: validate the niri config of the desktop hosts
         run: |
           set -euo pipefail
-          for h in dazai yamori; do
+          for h in dazai yamori hestia; do
             echo "── niri validate $h"
             nix build --no-link -L               ".#nixosConfigurations.$h.config.home-manager.users.nazuna.xdg.configFile.niri-config.source"
           done

@@ -16,6 +16,13 @@
       users.nazuna = { };
     };
 
+    hestia.users.nazuna = { };   # desktop, Ryzen 7 9800X3D + RX 9070 XT
+    hestia-base = {
+      hostName = "hestia";
+      profile = "base";
+      users.nazuna = { };
+    };
+
     # den-bootstrap inserts new hosts above this line
   };
 }

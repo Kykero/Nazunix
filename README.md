@@ -1,8 +1,8 @@
 # Nazunix
 
-Declarative NixOS for a small personal fleet (`yamori` desktop, `dazai`
-laptop, user `nazuna`), built on flake-parts, import-tree and the den
-framework. Desktop: niri + Noctalia, AZERTY + US (Alt+Shift); ghostty, fish
+Declarative NixOS for a small personal fleet (`yamori` and `hestia`
+desktops, `dazai` laptop, user `nazuna`), built on flake-parts, import-tree
+and the den framework. Desktop: niri + Noctalia, AZERTY + US (Alt+Shift); ghostty, fish
 and Zen Browser for every user. Each machine also has a `-base` twin, the
 install gateway, booted first with only the base profile.
 

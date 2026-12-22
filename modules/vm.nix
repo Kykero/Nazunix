@@ -6,8 +6,8 @@
   den.aspects.yamori.includes = [ (den.batteries.vm-autologin "nazuna") ];
   den.aspects.dazai-base.includes = [ (den.batteries.vm-autologin "nazuna") ];
   den.aspects.yamori-base.includes = [ (den.batteries.vm-autologin "nazuna") ];
-  den.aspects.hestia.includes = [ (den.batteries.vm-autologin "nazuna") ];
-  den.aspects.hestia-base.includes = [ (den.batteries.vm-autologin "nazuna") ];
+  den.aspects.ruri.includes = [ (den.batteries.vm-autologin "nazuna") ];
+  den.aspects.ruri-base.includes = [ (den.batteries.vm-autologin "nazuna") ];
 
   perSystem =
     { pkgs, ... }:

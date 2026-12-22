@@ -1,6 +1,6 @@
 # Nazunix
 
-Declarative NixOS for a small personal fleet (`yamori` and `hestia`
+Declarative NixOS for a small personal fleet (`yamori` and `ruri`
 desktops, `dazai` laptop, user `nazuna`), built on flake-parts, import-tree
 and the den framework. Desktop: niri + Noctalia, AZERTY + US (Alt+Shift); ghostty, fish
 and Zen Browser for every user. Each machine also has a `-base` twin, the

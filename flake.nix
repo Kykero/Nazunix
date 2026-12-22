@@ -54,7 +54,7 @@
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # TRCC Linux: driver and app for Thermalright cooler LCDs (hestia's
+    # TRCC Linux: driver and app for Thermalright cooler LCDs (ruri's
     # Trofeo Vision); its package and NixOS module, built on our nixpkgs
     trcc-linux = {
       url = "github:Lexonight1/thermalright-trcc-linux";

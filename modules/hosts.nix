@@ -16,9 +16,9 @@
       users.nazuna = { };
     };
 
-    hestia.users.nazuna = { };   # desktop, Ryzen 7 9800X3D + RX 9070 XT
-    hestia-base = {
-      hostName = "hestia";
+    ruri.users.nazuna = { };   # desktop, Ryzen 7 9800X3D + RX 9070 XT
+    ruri-base = {
+      hostName = "ruri";
       profile = "base";
       users.nazuna = { };
     };

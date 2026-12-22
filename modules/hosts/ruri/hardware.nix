@@ -3,7 +3,7 @@
 # kernel modules and microcode only, no serials
 { ... }:
 {
-  den.aspects.hestia-hw.nixos =
+  den.aspects.ruri-hw.nixos =
     { config, lib, modulesPath, ... }:
     {
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];

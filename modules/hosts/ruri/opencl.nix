@@ -1,7 +1,7 @@
 # OpenCL on the Radeon GPU through ROCm: hashcat, run from a project flake
 # through direnv, finds no device without a host runtime.
-# On `hestia` only: `hestia-base` stays small.
+# On `ruri` only: `ruri-base` stays small.
 { ... }:
 {
-  den.aspects.hestia.nixos.hardware.amdgpu.opencl.enable = true;
+  den.aspects.ruri.nixos.hardware.amdgpu.opencl.enable = true;
 }

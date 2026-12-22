@@ -18,6 +18,7 @@ desktop apps. One concern per file; most files define one
 | `niri-xwayland.nix` | `desktop-niri-xwayland` | xwayland-satellite in `PATH` so niri can start X11 clients. |
 | `agent-runtime.nix` | `desktop-agent-runtime` | nix-ld and the GCC runtime for OmO's downloaded Linux desktop engine; does not grant desktop permissions. |
 | `noctalia.nix` | `desktop-noctalia` | Noctalia shell (bar, launcher, notifications, lock screen); seeds its config once. |
+| `noctalia-oom.nix` | `desktop-noctalia` | `OOMPolicy=continue` on the scope of apps launched from Noctalia, so an OOM-killed app does not take the bar down. |
 | `greeter.nix` | `desktop-greeter` | Noctalia's greetd greeter, with passwordless appearance sync. |
 | `gtk-theme.nix` | `desktop-gtk-theme` | GTK follows Noctalia's colours; owns `gtk-4.0/gtk.css` so other aspects can add sheets. |
 | `fonts.nix` | `desktop-fonts` | JetBrains Mono Nerd Font system-wide. |

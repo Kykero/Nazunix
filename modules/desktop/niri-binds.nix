@@ -58,6 +58,15 @@
         action.spawn-sh = "noctalia msg settings-toggle";
         hotkey-overlay.title = "Settings: noctalia";
       };
+      # hiding the bar also releases the space it reserves
+      "Mod+B" = {
+        action.spawn-sh = "noctalia msg bar-hide";
+        hotkey-overlay.title = "Hide the Bar: noctalia";
+      };
+      "Mod+Shift+B" = {
+        action.spawn-sh = "noctalia msg bar-show";
+        hotkey-overlay.title = "Show the Bar: noctalia";
+      };
       "Super+Alt+L" = {
         action.spawn-sh = "noctalia msg session lock";
         hotkey-overlay.title = "Lock the Screen: noctalia";

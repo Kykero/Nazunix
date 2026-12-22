@@ -10,6 +10,7 @@ width on `Mod+)` / `Mod+=`, consume/expel on `Mod+^` / `Mod+$`.
 | `Mod+T`, `Ctrl+Alt+T` | terminal (ghostty) |
 | `Mod+Space` | Noctalia launcher |
 | `Mod+I` | Noctalia settings |
+| `Mod+B` / `Mod+Shift+B` | hide / show the Noctalia bar |
 | `Super+Alt+L` | lock |
 | `Ctrl+Alt+Delete` | Noctalia session menu (lock, log out, suspend, reboot, shut down) |
 | `Mod+Shift+E` | quit niri (works even if Noctalia is down) |

@@ -3,5 +3,10 @@
 # modules and the SDK server. The cooler's LCD panel is TRCC's (trcc.nix).
 # On `ruri` only: `ruri-base` stays small.
 {
-  den.aspects.ruri.nixos.services.hardware.openrgb.enable = true;
+  den.aspects.ruri.nixos.services.hardware.openrgb = {
+    enable = true;
+    # Saved from the GUI into /var/lib/OpenRGB/profiles. The RAM cannot store
+    # a colour itself, so the server applies it at every boot.
+    startupProfile = "White";
+  };
 }

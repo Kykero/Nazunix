@@ -6,7 +6,7 @@ Settings for Nix itself and for nixpkgs.
 | --- | --- | --- |
 | `settings.nix` | `nix-settings` | Flakes and `nix-command` on, `root` and `@wheel` trusted, no channels, registry and `NIX_PATH` pinned to the flake's nixpkgs, weekly store optimisation. |
 | `caches.nix` | `nix-caches` | Substituters and their keys: cache.nixos.org, nix-community, numtide (llm-agents builds such as codex and herdr) and nix-gaming (wine-tkg). |
-| `unfree.nix` | `den.default` | `allowUnfree = true` on every host; home-manager shares this nixpkgs. |
+| `unfree.nix` | `den.default` | `allowUnfree = true` on every host; home-manager shares this nixpkgs. Also writes `~/.config/nixpkgs/config.nix`, so `nix-shell -p` accepts unfree too. |
 
 ## Notes
 

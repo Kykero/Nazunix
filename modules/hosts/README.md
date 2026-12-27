@@ -32,6 +32,7 @@ same disk layout and kernel modules.
 | `display.nix`, `mouse.nix` | niri output and pointer settings, set on `<machine>` only through `provides.to-users.homeManager`; the `-base` entity has no niri |
 | `opencl.nix` | OpenCL runtime for hashcat, set on `<machine>` only: ROCm on the GPU for `yamori` and `ruri`, PoCL on the CPU for `dazai` |
 | `trcc.nix` | Thermalright Trofeo Vision LCD through TRCC Linux (`trcc-linux` flake input), on `ruri` only |
+| `chrome.nix` | Google Chrome (unfree) beside Zen, which stays the default browser, on `ruri` only |
 
 Current machines: `dazai` (laptop: zram, laptop power, Steam only, VimTeX with texlive-full
 through `neovim-tex`),
